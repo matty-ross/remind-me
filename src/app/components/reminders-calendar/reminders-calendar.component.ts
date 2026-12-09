@@ -1,5 +1,6 @@
-import { Component, type OnInit } from '@angular/core';
-import { FullCalendarModule, type CalendarOptions } from '@fullcalendar/angular';
+import { Component, inject, input, type OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { type DateClickInfo, FullCalendarModule, type CalendarOptions } from '@fullcalendar/angular';
 import dayGridPlugin from '@fullcalendar/angular/daygrid';
 import interactionPlugin from '@fullcalendar/angular/interaction';
 import themePlugin from '@fullcalendar/angular/themes/monarch';
@@ -11,6 +12,8 @@ import themePlugin from '@fullcalendar/angular/themes/monarch';
   imports: [FullCalendarModule],
 })
 export class RemindersCalendarComponent implements OnInit {
+  private readonly router = inject(Router);
+  readonly dayClickNavigateUrl = input.required<string>();
   calendarOptions?: CalendarOptions;
 
   ngOnInit(): void {
@@ -25,9 +28,11 @@ export class RemindersCalendarComponent implements OnInit {
         center: 'title',
       },
       plugins: [themePlugin, dayGridPlugin, interactionPlugin],
-      dateClick: function (info) {
-        console.log('Clicked date:', info.dateStr);
-      },
+      dateClick: info => this.onDateClick(info),
     };
+  }
+
+  private onDateClick(info: DateClickInfo): void {
+    this.router.navigate([this.dayClickNavigateUrl(), info.dateStr]);
   }
 }

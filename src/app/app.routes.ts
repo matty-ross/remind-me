@@ -5,4 +5,8 @@ export const routes: Routes = [
     path: '',
     loadChildren: () => import('./tabs/tabs.routes').then((m) => m.routes),
   },
+  {
+    path: 'reminders-day/:date',
+    loadComponent: () => import('./reminders-day/reminders-day.page').then((m) => m.RemindersDayPage),
+  },
 ];
