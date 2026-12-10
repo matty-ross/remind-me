@@ -1,0 +1,10 @@
+<ion-card>
+  <ion-card-content>
+    <div>
+      {{ reminder().description }}
+    </div>
+    <div>
+      <ion-badge>{{ reminder().remindAt.toLocaleTimeString('sk') }}</ion-badge>
+    </div>
+  </ion-card-content>
+</ion-card>

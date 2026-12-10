@@ -4,4 +4,12 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true"></ion-content>
+<ion-content [fullscreen]="true">
+  <ion-list>
+    @for (reminder of reminders; track reminder.id) {
+      <ion-item>
+        <app-reminder-card [reminder]="reminder"></app-reminder-card>
+      </ion-item>
+    }
+  </ion-list>
+</ion-content>
