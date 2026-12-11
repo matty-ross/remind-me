@@ -1,15 +1,19 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>Reminders on {{ date }}</ion-title>
+    <ion-title>Reminders on {{ date?.toLocaleDateString('sk') }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-list>
-    @for (reminder of reminders; track reminder.id) {
-      <ion-item>
-        <app-reminder-card [reminder]="reminder"></app-reminder-card>
-      </ion-item>
-    }
-  </ion-list>
+  @if (reminderService.loaded()) {
+    <ion-list>
+      @for (reminder of reminderService.reminders(); track reminder.id) {
+        <ion-item>
+          <app-reminder-card [reminder]="reminder"></app-reminder-card>
+        </ion-item>
+      }
+    </ion-list>
+  } @else {
+    <ion-spinner></ion-spinner>
+  }
 </ion-content>
