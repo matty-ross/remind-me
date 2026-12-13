@@ -9,4 +9,8 @@ export const routes: Routes = [
     path: 'reminders-day/:date',
     loadComponent: () => import('./reminders-day/reminders-day.page').then((m) => m.RemindersDayPage),
   },
+  {
+    path: 'reminder-create/:date',
+    loadComponent: () => import('./reminder-create/reminder-create.page').then((m) => m.ReminderCreatePage),
+  },
 ];

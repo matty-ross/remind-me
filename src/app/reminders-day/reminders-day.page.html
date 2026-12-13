@@ -5,9 +5,15 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
+  <ion-fab horizontal="end" vertical="bottom">
+    <ion-fab-button href="/reminder-create/{{ `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}` }}">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+  
   @if (reminderService.loaded()) {
     <ion-list>
-      @for (reminder of reminderService.reminders(); track reminder.id) {
+      @for (reminder of reminderService.findByDate(date); track reminder.id) {
         <ion-item>
           <app-reminder-card [reminder]="reminder"></app-reminder-card>
         </ion-item>

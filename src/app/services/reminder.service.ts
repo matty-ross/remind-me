@@ -19,6 +19,10 @@ export class ReminderService {
     }
   }
 
+  findByDate(date: Date): Reminder[] {
+    return this.reminders().filter(reminder => new Date(reminder.remindAt).toDateString() === date.toDateString());
+  }
+
   async add(reminder: Reminder): Promise<void> {
     await this.initialize();
     this.remindersState.update(reminders => [reminder, ...reminders]);
@@ -40,7 +44,13 @@ export class ReminderService {
       if (value) {
         const reminders = JSON.parse(value);
         if (Array.isArray(reminders)) {
-          this.remindersState.set(reminders);
+          this.remindersState.set(
+            reminders.map(reminder => { return {
+              id: reminder['id'],
+              description: reminder['description'],
+              remindAt: new Date(reminder['remindAt']),
+            }
+          }));
         }
       }
     } catch (error) {
