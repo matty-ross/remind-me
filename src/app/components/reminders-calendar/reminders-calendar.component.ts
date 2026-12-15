@@ -28,7 +28,7 @@ export class RemindersCalendarComponent implements OnInit {
         center: 'title',
       },
       plugins: [themePlugin, dayGridPlugin, interactionPlugin],
-      dateClick: info => this.onDateClick(info),
+      dateClick: (info) => this.onDateClick(info),
     };
   }
 

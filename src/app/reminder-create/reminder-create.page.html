@@ -6,5 +6,5 @@
 
 <ion-content [fullscreen]="true">
   <h1>{{ date.toLocaleDateString('sk') }}</h1>
-  <app-reminder-form (saved)="onSave($event)"></app-reminder-form>
+  <app-reminder-form [date]="date" (saved)="onSave($event)"></app-reminder-form>
 </ion-content>

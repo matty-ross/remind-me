@@ -1,12 +1,12 @@
 <ion-list>
-    <ion-item>
-        <ion-label position="stacked">Description <ion-text color="danger">*</ion-text></ion-label>
-        <ion-textarea rows="10" [(ngModel)]="description" required></ion-textarea>
-    </ion-item>
-    <ion-item>
-        <ion-label position="stacked">Remind at</ion-label>
-        <ion-datetime presentation="time" locale="sk" [(ngModel)]="remindAt"></ion-datetime>
-    </ion-item>
+  <ion-item>
+    <ion-label position="stacked">Description</ion-label>
+    <ion-textarea rows="10" [(ngModel)]="description"></ion-textarea>
+  </ion-item>
+  <ion-item>
+    <ion-label position="stacked">Remind at</ion-label>
+    <ion-datetime presentation="time" locale="sk" [(ngModel)]="remindAt"></ion-datetime>
+  </ion-item>
 </ion-list>
 
 <ion-button (click)="save()">Save</ion-button>

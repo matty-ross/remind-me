@@ -17,7 +17,7 @@ import { ReminderService } from '../services/reminder.service';
 export class ReminderCreatePage implements OnInit {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  readonly reminderService = inject(ReminderService);
+  private readonly reminderService = inject(ReminderService);
   date!: Date;
 
   ngOnInit(): void {
@@ -27,6 +27,9 @@ export class ReminderCreatePage implements OnInit {
 
   onSave(reminder: Reminder): void {
     this.reminderService.add(reminder);
-    this.router.navigate(['/reminders-day', `${this.date.getFullYear()}-${this.date.getMonth() + 1}-${this.date.getDate()}`]);
+    this.router.navigate([
+      '/reminders-day',
+      `${this.date.getFullYear()}-${this.date.getMonth() + 1}-${this.date.getDate()}`,
+    ]);
   }
 }

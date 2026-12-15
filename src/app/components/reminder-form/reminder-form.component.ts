@@ -1,6 +1,6 @@
-import { Component, output, type OnInit } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IonList, IonItem, IonTextarea, IonButton, IonDatetime, IonLabel, IonText } from '@ionic/angular';
+import { IonList, IonItem, IonTextarea, IonButton, IonDatetime, IonLabel } from '@ionic/angular';
 
 import type { Reminder } from '../../models/reminder';
 
@@ -8,27 +8,26 @@ import type { Reminder } from '../../models/reminder';
   selector: 'app-reminder-form',
   templateUrl: './reminder-form.component.html',
   styleUrls: ['./reminder-form.component.scss'],
-  imports: [IonList, IonItem, IonTextarea, IonButton, IonDatetime, IonLabel, FormsModule, IonText],
+  imports: [IonList, IonItem, IonTextarea, IonButton, IonDatetime, IonLabel, FormsModule],
 })
-export class ReminderFormComponent implements OnInit {
-  saved = output<Reminder>();
+export class ReminderFormComponent {
+  readonly saved = output<Reminder>();
+  readonly date = input.required<Date>();
   description = '';
-  remindAt = new Date();
-
-  ngOnInit(): void {
-    console.log('test');
-  }
+  remindAt = '';
 
   save(): void {
     const description = this.description.trim();
-    if (!description) {
-      return;
-    }
+
+    const remindAt = new Date(this.remindAt);
+    remindAt.setFullYear(this.date().getFullYear());
+    remindAt.setMonth(this.date().getMonth());
+    remindAt.setDate(this.date().getDate());
 
     this.saved.emit({
       id: crypto.randomUUID(),
       description: description,
-      remindAt: this.remindAt,
+      remindAt: remindAt,
     });
   }
 }

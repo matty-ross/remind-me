@@ -14,43 +14,45 @@ export class ReminderService {
   readonly reminders = this.remindersState.asReadonly();
 
   async initialize(): Promise<void> {
-    if (!this.loadedState()) {
+    if (!this.loaded()) {
       await this.load();
     }
   }
 
   findByDate(date: Date): Reminder[] {
-    return this.reminders().filter(reminder => new Date(reminder.remindAt).toDateString() === date.toDateString());
+    return this.reminders().filter((reminder) => reminder.remindAt.toDateString() === date.toDateString());
   }
 
   async add(reminder: Reminder): Promise<void> {
     await this.initialize();
-    this.remindersState.update(reminders => [reminder, ...reminders]);
+    this.remindersState.update((reminders) => [reminder, ...reminders]);
     await this.persist();
   }
 
   async remove(id: string): Promise<void> {
     await this.initialize();
-    this.remindersState.update(reminders => reminders.filter(reminder => reminder.id !== id));
+    this.remindersState.update((reminders) => reminders.filter((reminder) => reminder.id !== id));
     await this.persist();
   }
 
   private async load(): Promise<void> {
     this.loadedState.set(false);
     this.remindersState.set([]);
-    
-    try {  
+
+    try {
       const { value } = await Preferences.get({ key: this.storageKey });
       if (value) {
         const reminders = JSON.parse(value);
         if (Array.isArray(reminders)) {
           this.remindersState.set(
-            reminders.map(reminder => { return {
-              id: reminder['id'],
-              description: reminder['description'],
-              remindAt: new Date(reminder['remindAt']),
-            }
-          }));
+            reminders.map((reminder) => {
+              return {
+                id: reminder['id'],
+                description: reminder['description'],
+                remindAt: new Date(reminder['remindAt']),
+              };
+            }),
+          );
         }
       }
     } catch (error) {
