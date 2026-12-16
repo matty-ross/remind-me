@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, type OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonList, IonItem, IonTextarea, IonButton, IonDatetime, IonLabel } from '@ionic/angular';
 
@@ -10,11 +10,17 @@ import type { Reminder } from '../../models/reminder';
   styleUrls: ['./reminder-form.component.scss'],
   imports: [IonList, IonItem, IonTextarea, IonButton, IonDatetime, IonLabel, FormsModule],
 })
-export class ReminderFormComponent {
+export class ReminderFormComponent implements OnInit {
   readonly saved = output<Reminder>();
+  readonly reminder = input<Reminder>();
   readonly date = input.required<Date>();
   description = '';
   remindAt = '';
+
+  ngOnInit(): void {
+    this.description = this.reminder()?.description ?? '';
+    this.remindAt = this.reminder()?.remindAt.toISOString() ?? '';
+  }
 
   save(): void {
     const description = this.description.trim();
@@ -25,7 +31,7 @@ export class ReminderFormComponent {
     remindAt.setDate(this.date().getDate());
 
     this.saved.emit({
-      id: crypto.randomUUID(),
+      id: this.reminder()?.id ?? crypto.randomUUID(),
       description: description,
       remindAt: remindAt,
     });

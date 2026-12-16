@@ -1,0 +1,15 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Reminder detail</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (loadedState()) {
+  <h1>{{ date!.toLocaleDateString('sk') }}</h1>
+  <app-reminder-form [reminder]="reminder" [date]="date!" (saved)="onSave($event)"></app-reminder-form>
+  <ion-button color="danger" (click)="onDelete(reminder!.id)">Delete</ion-button>
+  } @else {
+  <ion-spinner></ion-spinner>
+  }
+</ion-content>

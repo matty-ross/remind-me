@@ -19,6 +19,10 @@ export class ReminderService {
     }
   }
 
+  findById(id: string): Reminder | undefined {
+    return this.reminders().find((reminder) => reminder.id === id);
+  }
+
   findByDate(date: Date): Reminder[] {
     return this.reminders().filter((reminder) => reminder.remindAt.toDateString() === date.toDateString());
   }
@@ -26,6 +30,13 @@ export class ReminderService {
   async add(reminder: Reminder): Promise<void> {
     await this.initialize();
     this.remindersState.update((reminders) => [reminder, ...reminders]);
+    await this.persist();
+  }
+
+  async update(reminder: Reminder): Promise<void> {
+    await this.initialize();
+    await this.remove(reminder.id);
+    await this.add(reminder);
     await this.persist();
   }
 

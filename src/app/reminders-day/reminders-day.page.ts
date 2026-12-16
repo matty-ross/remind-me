@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, type OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
   IonContent,
   IonFab,
@@ -37,6 +37,7 @@ import { ReminderService } from '../services/reminder.service';
     IonSpinner,
     CommonModule,
     FormsModule,
+    RouterLink,
     ReminderCardComponent,
   ],
 })

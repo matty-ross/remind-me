@@ -14,7 +14,7 @@
   @if (reminderService.loaded()) {
   <ion-list>
     @for (reminder of reminderService.findByDate(date); track reminder.id) {
-    <ion-item>
+    <ion-item [routerLink]="['/reminder-detail', reminder.id]" detail="true" button>
       <app-reminder-card [reminder]="reminder"></app-reminder-card>
     </ion-item>
     }
