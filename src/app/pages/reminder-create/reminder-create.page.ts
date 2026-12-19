@@ -4,9 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
 
-import { ReminderFormComponent } from '../components/reminder-form/reminder-form.component';
-import type { Reminder } from '../models/reminder';
-import { ReminderService } from '../services/reminder.service';
+import { ReminderFormComponent } from '../../components/reminder-form/reminder-form.component';
+import type { Reminder } from '../../models/reminder';
+import { ReminderService } from '../../services/reminder.service';
 
 @Component({
   selector: 'app-reminder-create',

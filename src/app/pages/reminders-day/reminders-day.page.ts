@@ -17,8 +17,8 @@ import {
 import { addIcons } from 'ionicons';
 import { add } from 'ionicons/icons';
 
-import { ReminderCardComponent } from '../components/reminder-card/reminder-card.component';
-import { ReminderService } from '../services/reminder.service';
+import { ReminderCardComponent } from '../../components/reminder-card/reminder-card.component';
+import { ReminderService } from '../../services/reminder.service';
 
 @Component({
   selector: 'app-reminders-day',

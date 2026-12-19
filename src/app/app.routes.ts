@@ -7,14 +7,14 @@ export const routes: Routes = [
   },
   {
     path: 'reminders-day/:date',
-    loadComponent: () => import('./reminders-day/reminders-day.page').then((m) => m.RemindersDayPage),
+    loadComponent: () => import('./pages/reminders-day/reminders-day.page').then((m) => m.RemindersDayPage),
   },
   {
     path: 'reminder-create/:date',
-    loadComponent: () => import('./reminder-create/reminder-create.page').then((m) => m.ReminderCreatePage),
+    loadComponent: () => import('./pages/reminder-create/reminder-create.page').then((m) => m.ReminderCreatePage),
   },
   {
     path: 'reminder-detail/:id',
-    loadComponent: () => import('./reminder-detail/reminder-detail.page').then((m) => m.ReminderDetailPage),
+    loadComponent: () => import('./pages/reminder-detail/reminder-detail.page').then((m) => m.ReminderDetailPage),
   },
 ];

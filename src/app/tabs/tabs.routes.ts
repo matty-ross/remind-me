@@ -9,7 +9,7 @@ export const routes: Routes = [
     children: [
       {
         path: 'reminders',
-        loadComponent: () => import('../reminders/reminders.page').then((m) => m.RemindersPage),
+        loadComponent: () => import('../pages/reminders/reminders.page').then((m) => m.RemindersPage),
       },
       {
         path: '',

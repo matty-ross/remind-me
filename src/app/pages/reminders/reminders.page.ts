@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
 
-import { RemindersCalendarComponent } from '../components/reminders-calendar/reminders-calendar.component';
+import { RemindersCalendarComponent } from '../../components/reminders-calendar/reminders-calendar.component';
 
 @Component({
   selector: 'app-reminders',
