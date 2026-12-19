@@ -3,6 +3,7 @@ import { Component, inject, type OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
+import { DateTime } from 'luxon';
 
 import { ReminderFormComponent } from '../../components/reminder-form/reminder-form.component';
 import type { Reminder } from '../../models/reminder';
@@ -16,20 +17,21 @@ import { ReminderService } from '../../services/reminder.service';
 })
 export class ReminderCreatePage implements OnInit {
   private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
-  private readonly reminderService = inject(ReminderService);
-  date!: Date;
+  private readonly activatedRoute = inject(ActivatedRoute);
+  readonly reminderService = inject(ReminderService);
+  
+  date!: DateTime;
 
   ngOnInit(): void {
-    const dateParam = this.route.snapshot.params['date'];
-    this.date = dateParam ? new Date(dateParam) : new Date();
+    const date = this.activatedRoute.snapshot.params['date'];
+    this.date = DateTime.fromFormat(date, 'yyyy-MM-dd');
   }
 
   onSave(reminder: Reminder): void {
     this.reminderService.add(reminder);
     this.router.navigate([
       '/reminders-day',
-      `${this.date.getFullYear()}-${this.date.getMonth() + 1}-${this.date.getDate()}`,
+      this.date.toFormat('yyyy-MM-dd'),
     ]);
   }
 }

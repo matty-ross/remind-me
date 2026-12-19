@@ -1,5 +1,6 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
+import { DateTime } from 'luxon';
 
 import type { Reminder } from '../models/reminder';
 
@@ -8,28 +9,29 @@ import type { Reminder } from '../models/reminder';
 })
 export class ReminderService {
   private readonly storageKey = 'reminders';
-  private readonly loadedState = signal<boolean>(false);
-  private readonly remindersState = signal<Reminder[]>([]);
-  readonly loaded = this.loadedState.asReadonly();
-  readonly reminders = this.remindersState.asReadonly();
+  private loaded = false;
+  private reminders: Reminder[] = [];
 
   async initialize(): Promise<void> {
-    if (!this.loaded()) {
+    if (!this.loaded) {
       await this.load();
     }
   }
 
   findById(id: string): Reminder | undefined {
-    return this.reminders().find((reminder) => reminder.id === id);
+    return this.reminders.find((reminder) => reminder.id === id);
   }
 
-  findByDate(date: Date): Reminder[] {
-    return this.reminders().filter((reminder) => reminder.remindAt.toDateString() === date.toDateString());
+  findByDate(date: DateTime): Reminder[] {
+    return this.reminders
+      .filter((reminder) => reminder.remindAt.hasSame(date, 'day'))
+      .sort((a, b) => a.remindAt.toMillis() - b.remindAt.toMillis()) // Sort by time.
+    ;
   }
 
   async add(reminder: Reminder): Promise<void> {
     await this.initialize();
-    this.remindersState.update((reminders) => [reminder, ...reminders]);
+    this.reminders.push(reminder);
     await this.persist();
   }
 
@@ -42,41 +44,39 @@ export class ReminderService {
 
   async remove(id: string): Promise<void> {
     await this.initialize();
-    this.remindersState.update((reminders) => reminders.filter((reminder) => reminder.id !== id));
+    this.reminders = this.reminders.filter((reminder) => reminder.id !== id);
     await this.persist();
   }
 
   private async load(): Promise<void> {
-    this.loadedState.set(false);
-    this.remindersState.set([]);
+    this.loaded = false;
+    this.reminders = [];
 
     try {
       const { value } = await Preferences.get({ key: this.storageKey });
       if (value) {
         const reminders = JSON.parse(value);
         if (Array.isArray(reminders)) {
-          this.remindersState.set(
-            reminders.map((reminder) => {
-              return {
-                id: reminder['id'],
-                description: reminder['description'],
-                remindAt: new Date(reminder['remindAt']),
-              };
-            }),
-          );
+          this.reminders = reminders.map((reminder) => {
+            return {
+              id: reminder['id'],
+              description: reminder['description'],
+              remindAt: DateTime.fromISO(reminder['remindAt']),
+            };
+          });
         }
       }
     } catch (error) {
       console.error(error);
     }
 
-    this.loadedState.set(true);
+    this.loaded = true;
   }
 
   private async persist(): Promise<void> {
     await Preferences.set({
       key: this.storageKey,
-      value: JSON.stringify(this.remindersState()),
+      value: JSON.stringify(this.reminders),
     });
   }
 }

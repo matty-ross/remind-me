@@ -1,6 +1,7 @@
 import { Component, input, output, type OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonList, IonItem, IonTextarea, IonButton, IonDatetime, IonLabel } from '@ionic/angular';
+import { DateTime } from 'luxon';
 
 import type { Reminder } from '../../models/reminder';
 
@@ -13,22 +14,25 @@ import type { Reminder } from '../../models/reminder';
 export class ReminderFormComponent implements OnInit {
   readonly saved = output<Reminder>();
   readonly reminder = input<Reminder>();
-  readonly date = input.required<Date>();
+  readonly date = input.required<DateTime>();
+  
   description = '';
   remindAt = '';
 
   ngOnInit(): void {
     this.description = this.reminder()?.description ?? '';
-    this.remindAt = this.reminder()?.remindAt.toISOString() ?? '';
+    this.remindAt = this.reminder()?.remindAt.toISO() ?? '';
   }
 
   save(): void {
     const description = this.description.trim();
 
-    const remindAt = new Date(this.remindAt);
-    remindAt.setFullYear(this.date().getFullYear());
-    remindAt.setMonth(this.date().getMonth());
-    remindAt.setDate(this.date().getDate());
+    const remindAt = DateTime.fromISO(this.remindAt);
+    remindAt.set({
+      year: this.date().year,
+      month: this.date().month,
+      day: this.date().day,
+    });
 
     this.saved.emit({
       id: this.reminder()?.id ?? crypto.randomUUID(),

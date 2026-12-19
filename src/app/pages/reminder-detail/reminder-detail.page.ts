@@ -3,6 +3,7 @@ import { Component, inject, signal, type OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonContent, IonHeader, IonTitle, IonToolbar, IonSpinner, IonButton } from '@ionic/angular';
+import { DateTime } from 'luxon';
 
 import { ReminderFormComponent } from '../../components/reminder-form/reminder-form.component';
 import type { Reminder } from '../../models/reminder';
@@ -26,18 +27,19 @@ import { ReminderService } from '../../services/reminder.service';
 })
 export class ReminderDetailPage implements OnInit {
   private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
-  private readonly reminderService = inject(ReminderService);
-  private readonly loadedState = signal<boolean>(false);
+  private readonly activatedRoute = inject(ActivatedRoute);
+  readonly reminderService = inject(ReminderService);
+  readonly loadedState = signal<boolean>(false);
+  
   reminder?: Reminder;
-  date?: Date;
+  date!: DateTime;
 
   async ngOnInit(): Promise<void> {
     await this.reminderService.initialize();
 
-    const id = this.route.snapshot.params['id'];
+    const id = this.activatedRoute.snapshot.params['id'];
     this.reminder = this.reminderService.findById(id);
-    this.date = this.reminder ? new Date(this.reminder.remindAt) : new Date();
+    this.date = this.reminder ? this.reminder.remindAt : DateTime.now();
 
     this.loadedState.set(true);
   }
@@ -46,7 +48,7 @@ export class ReminderDetailPage implements OnInit {
     this.reminderService.update(reminder);
     this.router.navigate([
       '/reminders-day',
-      `${this.date!.getFullYear()}-${this.date!.getMonth() + 1}-${this.date!.getDate()}`,
+      this.date.toFormat('yyyy-MM-dd'),
     ]);
   }
 
@@ -54,7 +56,7 @@ export class ReminderDetailPage implements OnInit {
     this.reminderService.remove(id);
     this.router.navigate([
       '/reminders-day',
-      `${this.date!.getFullYear()}-${this.date!.getMonth() + 1}-${this.date!.getDate()}`,
+      this.date.toFormat('yyyy-MM-dd'),
     ]);
   }
 }

@@ -1,17 +1,17 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>Reminders on {{ date.toLocaleDateString('sk') }}</ion-title>
+    <ion-title>Reminders on day</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
+  @if (loadedState()) {
+  <h1>{{ date.toFormat('dd.MM.yyyy') }}</h1>
   <ion-fab horizontal="end" vertical="bottom">
-    <ion-fab-button href="/reminder-create/{{ `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}` }}">
+    <ion-fab-button href="/reminder-create/{{ date.toFormat('yyyy-MM-dd') }}">
       <ion-icon name="add"></ion-icon>
     </ion-fab-button>
   </ion-fab>
-
-  @if (reminderService.loaded()) {
   <ion-list>
     @for (reminder of reminderService.findByDate(date); track reminder.id) {
     <ion-item [routerLink]="['/reminder-detail', reminder.id]" detail="true" button>
