@@ -1,15 +1,20 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button
+        [defaultHref]="initialized() ? `/reminders-day/${date.toFormat('yyyy-MM-dd')}` : '/reminders'"
+      ></ion-back-button>
+    </ion-buttons>
     <ion-title>Reminder detail</ion-title>
+    @if (busy()) {
+    <ion-progress-bar type="indeterminate"></ion-progress-bar>
+    }
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  @if (loadedState()) {
-  <h1>{{ date.toFormat('dd.MM.yyyy') }}</h1>
+<ion-content [fullscreen]="true" class="ion-padding">
+  @if (initialized()) {
   <app-reminder-form [reminder]="reminder" [date]="date" (saved)="onSave($event)"></app-reminder-form>
-  <ion-button color="danger" (click)="onDelete(reminder!.id)">Delete</ion-button>
-  } @else {
-  <ion-spinner></ion-spinner>
+  <ion-button color="danger" (click)="onDelete(reminder.id)" [disabled]="busy()">Delete</ion-button>
   }
 </ion-content>

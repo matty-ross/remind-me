@@ -14,7 +14,7 @@ import themePlugin from '@fullcalendar/angular/themes/monarch';
 export class RemindersCalendarComponent implements OnInit {
   private readonly router = inject(Router);
   readonly dayClickNavigateUrl = input.required<string>();
-  
+
   calendarOptions?: CalendarOptions;
 
   ngOnInit(): void {

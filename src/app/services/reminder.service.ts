@@ -25,8 +25,7 @@ export class ReminderService {
   findByDate(date: DateTime): Reminder[] {
     return this.reminders
       .filter((reminder) => reminder.remindAt.hasSame(date, 'day'))
-      .sort((a, b) => a.remindAt.toMillis() - b.remindAt.toMillis()) // Sort by time.
-    ;
+      .sort((a, b) => a.remindAt.toMillis() - b.remindAt.toMillis()); // Sort by time.
   }
 
   async add(reminder: Reminder): Promise<void> {

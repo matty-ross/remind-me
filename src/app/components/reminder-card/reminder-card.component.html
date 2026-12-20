@@ -1,8 +1,10 @@
-<ion-card>
-  <ion-card-content>
-    <div>{{ reminder().description }}</div>
+<ion-card [routerLink]="[cardClickNavigateUrl(), reminder().id]" button>
+  <ion-card-header>
     <div>
       <ion-badge>{{ reminder().remindAt.toFormat('HH:mm') }}</ion-badge>
     </div>
+  </ion-card-header>
+  <ion-card-content>
+    {{ reminder().description }}
   </ion-card-content>
 </ion-card>

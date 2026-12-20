@@ -8,11 +8,11 @@ import {
   IonFabButton,
   IonHeader,
   IonIcon,
-  IonItem,
-  IonList,
-  IonSpinner,
   IonTitle,
   IonToolbar,
+  IonButtons,
+  IonBackButton,
+  IonProgressBar,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { add } from 'ionicons/icons';
@@ -33,20 +33,23 @@ import { ReminderService } from '../../services/reminder.service';
     IonFab,
     IonFabButton,
     IonIcon,
-    IonList,
-    IonItem,
-    IonSpinner,
     CommonModule,
     FormsModule,
     RouterLink,
     ReminderCardComponent,
+    IonButtons,
+    IonBackButton,
+    IonProgressBar,
   ],
 })
 export class RemindersDayPage implements OnInit {
   private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly busyState = signal<boolean>(false);
+  private readonly initializedState = signal<boolean>(false);
   readonly reminderService = inject(ReminderService);
-  readonly loadedState = signal<boolean>(false);
-  
+  readonly busy = this.busyState.asReadonly();
+  readonly initialized = this.initializedState.asReadonly();
+
   date!: DateTime;
 
   constructor() {
@@ -54,11 +57,14 @@ export class RemindersDayPage implements OnInit {
   }
 
   async ngOnInit(): Promise<void> {
-    await this.reminderService.initialize();
-    
+    this.busyState.set(true);
+
     const date = this.activatedRoute.snapshot.params['date'];
     this.date = DateTime.fromFormat(date, 'yyyy-MM-dd');
 
-    this.loadedState.set(true);
+    await this.reminderService.initialize();
+
+    this.busyState.set(false);
+    this.initializedState.set(true);
   }
 }

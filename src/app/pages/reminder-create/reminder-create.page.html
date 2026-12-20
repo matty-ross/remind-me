@@ -1,10 +1,15 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/reminders-day/{{ date.toFormat('yyyy-MM-dd') }}"></ion-back-button>
+    </ion-buttons>
     <ion-title>Create a reminder</ion-title>
+    @if (busy()) {
+    <ion-progress-bar type="indeterminate"></ion-progress-bar>
+    }
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <h1>{{ date.toFormat('dd.MM.yyyy') }}</h1>
+<ion-content [fullscreen]="true" class="ion-padding">
   <app-reminder-form [date]="date" (saved)="onSave($event)"></app-reminder-form>
 </ion-content>

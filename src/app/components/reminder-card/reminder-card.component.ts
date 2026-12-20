@@ -1,5 +1,6 @@
 import { Component, input } from '@angular/core';
-import { IonBadge, IonCard, IonCardContent } from '@ionic/angular';
+import { RouterLink } from '@angular/router';
+import { IonBadge, IonCard, IonCardContent, IonCardHeader, IonRouterLink } from '@ionic/angular';
 
 import type { Reminder } from '../../models/reminder';
 
@@ -7,8 +8,9 @@ import type { Reminder } from '../../models/reminder';
   selector: 'app-reminder-card',
   templateUrl: './reminder-card.component.html',
   styleUrls: ['./reminder-card.component.scss'],
-  imports: [IonCard, IonCardContent, IonBadge],
+  imports: [IonCard, IonCardContent, IonBadge, IonCardHeader, IonRouterLink, RouterLink],
 })
 export class ReminderCardComponent {
   readonly reminder = input.required<Reminder>();
+  readonly cardClickNavigateUrl = input.required<string>();
 }

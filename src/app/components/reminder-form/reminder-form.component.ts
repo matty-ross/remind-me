@@ -12,10 +12,10 @@ import type { Reminder } from '../../models/reminder';
   imports: [IonList, IonItem, IonTextarea, IonButton, IonDatetime, IonLabel, FormsModule],
 })
 export class ReminderFormComponent implements OnInit {
-  readonly saved = output<Reminder>();
   readonly reminder = input<Reminder>();
   readonly date = input.required<DateTime>();
-  
+  readonly saved = output<Reminder>();
+
   description = '';
   remindAt = '';
 
@@ -27,8 +27,7 @@ export class ReminderFormComponent implements OnInit {
   save(): void {
     const description = this.description.trim();
 
-    const remindAt = DateTime.fromISO(this.remindAt);
-    remindAt.set({
+    const remindAt = DateTime.fromISO(this.remindAt).set({
       year: this.date().year,
       month: this.date().month,
       day: this.date().day,

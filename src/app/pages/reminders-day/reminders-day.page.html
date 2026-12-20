@@ -1,25 +1,23 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>Reminders on day</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/reminders"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Reminders on {{ date.toFormat('dd.MM.yyyy') }}</ion-title>
+    @if (busy()) {
+    <ion-progress-bar type="indeterminate"></ion-progress-bar>
+    }
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  @if (loadedState()) {
-  <h1>{{ date.toFormat('dd.MM.yyyy') }}</h1>
-  <ion-fab horizontal="end" vertical="bottom">
-    <ion-fab-button href="/reminder-create/{{ date.toFormat('yyyy-MM-dd') }}">
-      <ion-icon name="add"></ion-icon>
-    </ion-fab-button>
-  </ion-fab>
-  <ion-list>
-    @for (reminder of reminderService.findByDate(date); track reminder.id) {
-    <ion-item [routerLink]="['/reminder-detail', reminder.id]" detail="true" button>
-      <app-reminder-card [reminder]="reminder"></app-reminder-card>
-    </ion-item>
-    }
-  </ion-list>
-  } @else {
-  <ion-spinner></ion-spinner>
-  }
+<ion-content [fullscreen]="true" class="ion-padding">
+  @if (initialized()) { @for (reminder of reminderService.findByDate(date); track reminder.id) {
+  <app-reminder-card [reminder]="reminder" cardClickNavigateUrl="/reminder-detail"></app-reminder-card>
+  } }
 </ion-content>
+
+<ion-fab horizontal="end" vertical="bottom">
+  <ion-fab-button [routerLink]="['/reminder-create', date.toFormat('yyyy-MM-dd')]">
+    <ion-icon name="add"></ion-icon>
+  </ion-fab-button>
+</ion-fab>
