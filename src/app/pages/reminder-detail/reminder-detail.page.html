@@ -14,7 +14,10 @@
 
 <ion-content [fullscreen]="true" class="ion-padding">
   @if (initialized()) {
-  <app-reminder-form [reminder]="reminder" [date]="date" (saved)="onSave($event)"></app-reminder-form>
-  <ion-button color="danger" (click)="onDelete(reminder.id)" [disabled]="busy()">Delete</ion-button>
+  <app-reminder-form #form [reminder]="reminder" [date]="date" (saved)="onSave($event)"></app-reminder-form>
+  <div class="buttons">
+    <ion-button (click)="form.save()" [disabled]="busy()">Save</ion-button>
+    <ion-button color="danger" (click)="onDelete(reminder.id)" [disabled]="busy()">Delete</ion-button>
+  </div>
   }
 </ion-content>

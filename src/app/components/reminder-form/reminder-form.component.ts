@@ -1,6 +1,6 @@
 import { Component, input, output, type OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IonList, IonItem, IonTextarea, IonButton, IonDatetime, IonLabel } from '@ionic/angular';
+import { IonList, IonItem, IonTextarea, IonDatetime, IonLabel } from '@ionic/angular';
 import { DateTime } from 'luxon';
 
 import type { Reminder } from '../../models/reminder';
@@ -9,7 +9,7 @@ import type { Reminder } from '../../models/reminder';
   selector: 'app-reminder-form',
   templateUrl: './reminder-form.component.html',
   styleUrls: ['./reminder-form.component.scss'],
-  imports: [IonList, IonItem, IonTextarea, IonButton, IonDatetime, IonLabel, FormsModule],
+  imports: [IonList, IonItem, IonTextarea, IonDatetime, IonLabel, FormsModule],
 })
 export class ReminderFormComponent implements OnInit {
   readonly reminder = input<Reminder>();

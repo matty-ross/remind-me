@@ -2,7 +2,16 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, signal, type OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonBackButton, IonProgressBar } from '@ionic/angular';
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonButtons,
+  IonBackButton,
+  IonProgressBar,
+  IonButton,
+} from '@ionic/angular';
 import { DateTime } from 'luxon';
 
 import { ReminderFormComponent } from '../../components/reminder-form/reminder-form.component';
@@ -24,6 +33,7 @@ import { ReminderService } from '../../services/reminder.service';
     IonButtons,
     IonBackButton,
     IonProgressBar,
+    IonButton,
   ],
 })
 export class ReminderCreatePage implements OnInit {
