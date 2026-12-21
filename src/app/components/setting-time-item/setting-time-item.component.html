@@ -1,0 +1,9 @@
+<ion-item>
+  <ion-label>{{ label() }}</ion-label>
+  <ion-datetime-button [datetime]="datetimeId()"></ion-datetime-button>
+  <ion-modal [keepContentsMounted]="true">
+    <ng-template>
+      <ion-datetime [id]="datetimeId()" presentation="time" locale="sk"></ion-datetime>
+    </ng-template>
+  </ion-modal>
+</ion-item>

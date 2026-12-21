@@ -12,6 +12,10 @@ export const routes: Routes = [
         loadComponent: () => import('../pages/reminders/reminders.page').then((m) => m.RemindersPage),
       },
       {
+        path: 'settings',
+        loadComponent: () => import('../pages/settings/settings.page').then((m) => m.SettingsPage),
+      },
+      {
         path: '',
         redirectTo: '/reminders',
         pathMatch: 'full',

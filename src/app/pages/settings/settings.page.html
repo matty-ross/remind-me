@@ -1,0 +1,12 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-list>
+    <app-setting-time-item datetimeId="wake-up-at" label="Wake up at"></app-setting-time-item>
+    <app-setting-time-item datetimeId="eat-breakfast-at" label="Eat breakfast at"></app-setting-time-item>
+  </ion-list>
+</ion-content>
