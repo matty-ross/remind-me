@@ -11,7 +11,7 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <app-reminder-form #form [date]="date" (saved)="onSave($event)"></app-reminder-form>
+  <app-reminder-form #form [date]="date" (saved)="onSave($event)" [busy]="busy()"></app-reminder-form>
   <div class="buttons">
     <ion-button (click)="form.save()" [disabled]="busy()">Save</ion-button>
   </div>

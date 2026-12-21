@@ -14,6 +14,7 @@ import type { Reminder } from '../../models/reminder';
 export class ReminderFormComponent implements OnInit {
   readonly reminder = input<Reminder>();
   readonly date = input.required<DateTime>();
+  readonly busy = input.required<boolean>();
   readonly saved = output<Reminder>();
 
   description = '';
