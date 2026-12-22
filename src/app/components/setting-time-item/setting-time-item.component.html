@@ -3,7 +3,13 @@
   <ion-datetime-button [datetime]="datetimeId()"></ion-datetime-button>
   <ion-modal [keepContentsMounted]="true">
     <ng-template>
-      <ion-datetime [id]="datetimeId()" presentation="time" locale="sk" [(ngModel)]="settingTimeValue"></ion-datetime>
+      <ion-datetime
+        [id]="datetimeId()"
+        presentation="time"
+        locale="sk"
+        [(ngModel)]="settingTimeValue"
+        [disabled]="busy()"
+      ></ion-datetime>
     </ng-template>
   </ion-modal>
 </ion-item>
