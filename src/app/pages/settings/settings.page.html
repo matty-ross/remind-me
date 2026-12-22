@@ -6,7 +6,12 @@
 
 <ion-content [fullscreen]="true" class="ion-padding">
   <ion-list>
-    <app-setting-time-item datetimeId="wake-up-at" label="Wake up at"></app-setting-time-item>
-    <app-setting-time-item datetimeId="eat-breakfast-at" label="Eat breakfast at"></app-setting-time-item>
+    <app-setting-time-item datetimeId="wake-up-at" label="Wake up at" [settingTime]="settings.settingsTimes.wakeUpAt"></app-setting-time-item>
+    <app-setting-time-item datetimeId="eat-breakfast-at" label="Eat breakfast at" [settingTime]="settings.settingsTimes.eatBreakfastAt"></app-setting-time-item>
+    <app-setting-time-item datetimeId="come-in-to-work-at" label="Come in to work at" [settingTime]="settings.settingsTimes.comeInToWorkAt"></app-setting-time-item>
+    <app-setting-time-item datetimeId="eat-lunch-at" label="Eat lunch at" [settingTime]="settings.settingsTimes.eatLunchAt"></app-setting-time-item>
+    <app-setting-time-item datetimeId="leave-work-at" label="Leave work at" [settingTime]="settings.settingsTimes.leaveWorkAt"></app-setting-time-item>
+    <app-setting-time-item datetimeId="eat-dinner-at" label="Eat dinner at" [settingTime]="settings.settingsTimes.eatDinnerAt"></app-setting-time-item>
+    <app-setting-time-item datetimeId="go-to-sleep-at" label="Go to sleep at" [settingTime]="settings.settingsTimes.goToSleepAt"></app-setting-time-item>
   </ion-list>
 </ion-content>
