@@ -8,51 +8,60 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
+  @if (initialized()) {
   <ion-list>
     <app-setting-time-item
       datetimeId="wake-up-at"
       label="Wake up at"
-      [settingTime]="settings.settingsTimes.wakeUpAt"
+      (timeChange)="setTime('wakeUpAt', $event)"
+      [time]="settings.settingsTimes.wakeUpAt"
       [busy]="busy()"
     ></app-setting-time-item>
     <app-setting-time-item
       datetimeId="eat-breakfast-at"
       label="Eat breakfast at"
-      [settingTime]="settings.settingsTimes.eatBreakfastAt"
+      (timeChange)="setTime('eatBreakfastAt', $event)"
+      [time]="settings.settingsTimes.eatBreakfastAt"
       [busy]="busy()"
     ></app-setting-time-item>
     <app-setting-time-item
       datetimeId="come-in-to-work-at"
       label="Come in to work at"
-      [settingTime]="settings.settingsTimes.comeInToWorkAt"
+      (timeChange)="setTime('comeInToWorkAt', $event)"
+      [time]="settings.settingsTimes.comeInToWorkAt"
       [busy]="busy()"
     ></app-setting-time-item>
     <app-setting-time-item
       datetimeId="eat-lunch-at"
       label="Eat lunch at"
-      [settingTime]="settings.settingsTimes.eatLunchAt"
+      (timeChange)="setTime('eatLunchAt', $event)"
+      [time]="settings.settingsTimes.eatLunchAt"
       [busy]="busy()"
     ></app-setting-time-item>
     <app-setting-time-item
       datetimeId="leave-work-at"
       label="Leave work at"
-      [settingTime]="settings.settingsTimes.leaveWorkAt"
+      (timeChange)="setTime('leaveWorkAt', $event)"
+      [time]="settings.settingsTimes.leaveWorkAt"
       [busy]="busy()"
     ></app-setting-time-item>
     <app-setting-time-item
       datetimeId="eat-dinner-at"
       label="Eat dinner at"
-      [settingTime]="settings.settingsTimes.eatDinnerAt"
+      (timeChange)="setTime('eatDinnerAt', $event)"
+      [time]="settings.settingsTimes.eatDinnerAt"
       [busy]="busy()"
     ></app-setting-time-item>
     <app-setting-time-item
       datetimeId="go-to-sleep-at"
       label="Go to sleep at"
-      [settingTime]="settings.settingsTimes.goToSleepAt"
+      (timeChange)="setTime('goToSleepAt', $event)"
+      [time]="settings.settingsTimes.goToSleepAt"
       [busy]="busy()"
     ></app-setting-time-item>
   </ion-list>
   <div class="buttons">
-    <ion-button [disabled]="busy()">Save</ion-button>
+    <ion-button (click)="onSave()" [disabled]="busy()">Save</ion-button>
   </div>
+  }
 </ion-content>

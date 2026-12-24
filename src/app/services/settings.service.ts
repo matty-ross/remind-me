@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
-import { DateTime } from 'luxon';
 
 import type { Settings } from '../models/settings';
 
@@ -18,12 +17,14 @@ export class SettingsService {
     }
   }
 
-  getSettings(): Settings {
-    return this.settings;
+  async getSettings(): Promise<Settings> {
+    await this.initialize();
+    return structuredClone(this.settings);
   }
 
-  async update(): Promise<void> {
+  async update(settings: Settings): Promise<void> {
     await this.initialize();
+    this.settings = structuredClone(settings);
     await this.persist();
   }
 
@@ -33,18 +34,7 @@ export class SettingsService {
     try {
       const { value } = await Preferences.get({ key: this.storageKey });
       if (value) {
-        const settings = JSON.parse(value);
-        this.settings = {
-          settingsTimes: {
-            wakeUpAt: DateTime.fromISO(settings['settingsTimes']['wakeUpAt']),
-            eatBreakfastAt: DateTime.fromISO(settings['settingsTimes']['eatBreakfastAt']),
-            comeInToWorkAt: DateTime.fromISO(settings['settingsTimes']['comeInToWorkAt']),
-            eatLunchAt: DateTime.fromISO(settings['settingsTimes']['eatLunchAt']),
-            leaveWorkAt: DateTime.fromISO(settings['settingsTimes']['leaveWorkAt']),
-            eatDinnerAt: DateTime.fromISO(settings['settingsTimes']['eatDinnerAt']),
-            goToSleepAt: DateTime.fromISO(settings['settingsTimes']['goToSleepAt']),
-          },
-        };
+        this.settings = JSON.parse(value);
       }
     } catch (error) {
       console.error(error);
@@ -63,13 +53,13 @@ export class SettingsService {
   private createSettingsWithDefaults(): Settings {
     return {
       settingsTimes: {
-        wakeUpAt: DateTime.fromFormat('06:00', 'HH:mm'),
-        eatBreakfastAt: DateTime.fromFormat('06:30', 'HH:mm'),
-        comeInToWorkAt: DateTime.fromFormat('07:00', 'HH:mm'),
-        eatLunchAt: DateTime.fromFormat('12:00', 'HH:mm'),
-        leaveWorkAt: DateTime.fromFormat('15:00', 'HH:mm'),
-        eatDinnerAt: DateTime.fromFormat('18:00', 'HH:mm'),
-        goToSleepAt: DateTime.fromFormat('22:00', 'HH:mm'),
+        wakeUpAt: '06:00',
+        eatBreakfastAt: '06:30',
+        comeInToWorkAt: '07:00',
+        eatLunchAt: '12:00',
+        leaveWorkAt: '15:00',
+        eatDinnerAt: '18:00',
+        goToSleepAt: '22:00',
       },
     };
   }
