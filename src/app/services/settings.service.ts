@@ -44,10 +44,14 @@ export class SettingsService {
   }
 
   private async persist(): Promise<void> {
-    await Preferences.set({
-      key: this.storageKey,
-      value: JSON.stringify(this.settings),
-    });
+    try {
+      await Preferences.set({
+        key: this.storageKey,
+        value: JSON.stringify(this.settings),
+      });
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   private createSettingsWithDefaults(): Settings {

@@ -73,9 +73,13 @@ export class ReminderService {
   }
 
   private async persist(): Promise<void> {
-    await Preferences.set({
-      key: this.storageKey,
-      value: JSON.stringify(this.reminders),
-    });
+    try {
+      await Preferences.set({
+        key: this.storageKey,
+        value: JSON.stringify(this.reminders),
+      });
+    } catch (error) {
+      console.error(error);
+    }
   }
 }
