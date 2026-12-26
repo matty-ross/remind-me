@@ -1,8 +1,11 @@
 import { Injectable } from '@angular/core';
 import { GoogleGenAI } from '@google/genai';
 
+import type { AudioRecording } from '../models/audio-recording';
 import type { Reminder } from '../models/reminder';
 import type { Settings } from '../models/settings';
+
+// https://googleapis.github.io/js-genai/release_docs/index.html
 
 @Injectable({
   providedIn: 'root',
@@ -10,13 +13,15 @@ import type { Settings } from '../models/settings';
 export class AiService {
   private readonly ai = new GoogleGenAI();
 
-  async createReminder(text: string, settings: Settings): Promise<Reminder> {
-    // TODO: Change the function so it takes an audio input.
-    
+  async createReminder(audioRecording: AudioRecording, settings: Settings): Promise<Reminder> {
     const interaction = await this.ai.interactions.create({
       model: 'models/gemini-helium',
       system_instruction: this.createSystemInstruction(settings),
-      input: text,
+      input: {
+        type: 'audio',
+        data: audioRecording.data,
+        mime_type: audioRecording.mimeType,
+      },
       response_format: {
         type: 'text',
         mime_type: 'application/json',
@@ -26,7 +31,7 @@ export class AiService {
         thinking_level: 'low',
       },
     });
-    
+
     return JSON.parse(interaction.output_text!);
   }
 
@@ -37,7 +42,7 @@ export class AiService {
       'The times must be obeyed, unless the user asks for a specific time, or the time cannot be determined.',
       JSON.stringify(settings.settingsTimes),
     ];
-    
+
     return systemInstructions.join(' ');
   }
 
@@ -47,7 +52,7 @@ export class AiService {
       properties: {
         description: { type: 'string' },
         remindAt: { type: 'string' },
-      },    
+      },
       required: ['description', 'remindAt'],
     };
   }
