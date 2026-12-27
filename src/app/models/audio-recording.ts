@@ -1,4 +1,4 @@
 export interface AudioRecording {
-  data: string; // base64
+  dataUrl: string;
   mimeType: string;
 }
