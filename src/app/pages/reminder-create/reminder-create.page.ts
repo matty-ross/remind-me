@@ -14,6 +14,7 @@ import {
 } from '@ionic/angular';
 import { DateTime } from 'luxon';
 
+import { ReminderAudioInputComponent } from '../../components/reminder-audio-input/reminder-audio-input.component';
 import { ReminderFormComponent } from '../../components/reminder-form/reminder-form.component';
 import type { Reminder } from '../../models/reminder';
 import { ReminderService } from '../../services/reminder.service';
@@ -34,6 +35,7 @@ import { ReminderService } from '../../services/reminder.service';
     IonBackButton,
     IonProgressBar,
     IonButton,
+    ReminderAudioInputComponent,
   ],
 })
 export class ReminderCreatePage implements OnInit {
