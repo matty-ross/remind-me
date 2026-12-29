@@ -22,12 +22,12 @@ export class ReminderFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.description.set(this.reminder()?.description ?? '');
-    this.remindAt.set(this.reminder()?.remindAt.toISO() ?? '');
+    this.remindAt.set((this.reminder()?.remindAt ?? DateTime.now()).toFormat('HH:mm'));
   }
 
   fillReminderAiResponse(reminderAiResponse: ReminderAiResponse): void {
     this.description.set(reminderAiResponse.description);
-    this.remindAt.set(reminderAiResponse.remindAt ?? '');
+    this.remindAt.set(reminderAiResponse.remindAt ?? DateTime.now().toFormat('HH:mm'));
   }
 
   save(): void {
@@ -38,6 +38,10 @@ export class ReminderFormComponent implements OnInit {
       month: this.date().month,
       day: this.date().day,
     });
+
+    if (!description || !remindAt.isValid) {
+      return;
+    }
 
     this.saved.emit({
       id: this.reminder()?.id ?? crypto.randomUUID(),
