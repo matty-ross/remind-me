@@ -1,0 +1,26 @@
+<h1>{{ register ? 'Register' : 'Log in' }}</h1>
+
+<form (ngSubmit)="onSubmit()">
+  <ion-input
+    type="email"
+    name="email"
+    label="Email"
+    labelPlacement="stacked"
+    [disabled]="busy()"
+    [(ngModel)]="email"
+  ></ion-input>
+  <ion-input
+    type="password"
+    name="password"
+    label="Password"
+    labelPlacement="stacked"
+    [disabled]="busy()"
+    [(ngModel)]="password"
+  ></ion-input>
+  <div class="buttons">
+    <ion-button type="submit" [disabled]="busy()">Submit</ion-button>
+    <ion-button type="button" fill="clear" [disabled]="busy()" (click)="toggleRegister()">{{
+      register ? 'Log in' : 'Register'
+    }}</ion-button>
+  </div>
+</form>
