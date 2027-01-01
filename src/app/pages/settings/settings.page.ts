@@ -1,11 +1,21 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal, type OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonProgressBar, IonButton } from '@ionic/angular';
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonList,
+  IonProgressBar,
+  IonButton,
+  IonText,
+} from '@ionic/angular';
 import { DateTime } from 'luxon';
 
 import { SettingTimeItemComponent } from '../../components/setting-time-item/setting-time-item.component';
 import type { Settings } from '../../models/settings';
+import { AccountService } from '../../services/account.service';
 import { SettingsService } from '../../services/settings.service';
 
 @Component({
@@ -23,12 +33,14 @@ import { SettingsService } from '../../services/settings.service';
     SettingTimeItemComponent,
     IonProgressBar,
     IonButton,
+    IonText,
   ],
 })
 export class SettingsPage implements OnInit {
   private readonly busyState = signal<boolean>(false);
   private readonly initializedState = signal<boolean>(false);
   readonly settingsService = inject(SettingsService);
+  readonly accountService = inject(AccountService);
   readonly busy = this.busyState.asReadonly();
   readonly initialized = this.initializedState.asReadonly();
 

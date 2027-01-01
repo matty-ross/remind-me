@@ -64,4 +64,8 @@
     <ion-button (click)="onSave()" [disabled]="busy()">Save</ion-button>
   </div>
   }
+  <div class="account">
+    <ion-text>{{ accountService.user()?.email }}</ion-text>
+    <ion-button color="danger" expand="block" fill="outline" (click)="accountService.logout()">Log out</ion-button>
+  </div>
 </ion-content>

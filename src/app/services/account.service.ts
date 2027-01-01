@@ -16,11 +16,14 @@ import { firebaseAuth } from '../firebase.client';
 })
 export class AccountService {
   private readonly userState = signal<User | null>(null);
+  private readonly readyState = signal<boolean>(false);
   readonly user = this.userState.asReadonly();
+  readonly ready = this.readyState.asReadonly();
 
   constructor() {
     onAuthStateChanged(firebaseAuth, (user) => {
       this.userState.set(user);
+      this.readyState.set(true);
     });
   }
 

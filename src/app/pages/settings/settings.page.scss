@@ -6,3 +6,14 @@
     flex: 1;
   }
 }
+
+.account {
+  margin-top: 2rem;
+  border-top: 1px solid white;
+
+  ion-text {
+    display: block;
+    text-align: center;
+    margin: 1rem auto;
+  }
+}
