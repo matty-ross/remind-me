@@ -7,14 +7,14 @@
   "workspaceFolder": "/app",
   "workspaceMount": "source=${localWorkspaceFolder},target=/app,type=bind",
   "forwardPorts": [8100],
-  "postCreateCommand": "npm install",
-  "postAttachCommand": "ionic serve --host 0.0.0.0 --port 8100",
+  "overrideCommand": false,
   "customizations": {
     "vscode": {
       "extensions": [
         "angular.ng-template",
         "dbaeumer.vscode-eslint",
-        "esbenp.prettier-vscode"
+        "esbenp.prettier-vscode",
+        "editorconfig.editorconfig"
       ]
     }
   }

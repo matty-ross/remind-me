@@ -4,12 +4,10 @@ WORKDIR /app
 
 RUN npm install --global @ionic/cli@7.2.1
 
-COPY package*.json ./
-
-RUN npm install --production
+COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint
 
 COPY . .
 
 EXPOSE 8100
 
-CMD [ "ionic", "serve", "--host", "0.0.0.0", "--port", "8100" ]
+ENTRYPOINT [ "docker-entrypoint" ]
