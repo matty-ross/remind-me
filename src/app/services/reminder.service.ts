@@ -1,9 +1,12 @@
 import { inject, Injectable } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
+import { collection, deleteDoc, doc, onSnapshot, query, setDoc } from 'firebase/firestore';
 import { DateTime } from 'luxon';
 
+import { firestore } from '../firebase.client';
 import type { Reminder } from '../models/reminder';
 
+import { AccountService } from './account.service';
 import { NotificationService } from './notification.service';
 
 @Injectable({
@@ -11,6 +14,7 @@ import { NotificationService } from './notification.service';
 })
 export class ReminderService {
   private readonly notificationService = inject(NotificationService);
+  private readonly accountService = inject(AccountService);
   private readonly storageKey = 'reminders';
   private loaded = false;
   private reminders: Reminder[] = [];
@@ -41,6 +45,13 @@ export class ReminderService {
   async add(reminder: Reminder): Promise<void> {
     await this.initialize();
     this.reminders.push(reminder);
+    if (this.accountService.user()) {
+      await setDoc(doc(collection(firestore, 'users', this.accountService.user()!.uid, 'reminders'), reminder.id), {
+        id: reminder.id,
+        description: reminder.description,
+        remindAt: reminder.remindAt.toISO(),
+      });
+    }
     await this.persist();
   }
 
@@ -54,6 +65,9 @@ export class ReminderService {
   async remove(id: string): Promise<void> {
     await this.initialize();
     this.reminders = this.reminders.filter((reminder) => reminder.id !== id);
+    if (this.accountService.user()) {
+      await deleteDoc(doc(collection(firestore, 'users', this.accountService.user()!.uid, 'reminders'), id));
+    }
     await this.persist();
   }
 
@@ -61,22 +75,42 @@ export class ReminderService {
     this.loaded = false;
     this.reminders = [];
 
-    try {
-      const { value } = await Preferences.get({ key: this.storageKey });
-      if (value) {
-        const reminders = JSON.parse(value);
-        if (Array.isArray(reminders)) {
-          this.reminders = reminders.map((reminder) => {
+    if (this.accountService.user()) {
+      await new Promise<void>((resolve, _) => {
+        const remindersQuery = query(collection(firestore, 'users', this.accountService.user()!.uid, 'reminders'));
+        onSnapshot(remindersQuery, async (snapshot) => {
+          this.reminders = snapshot.docs.map((item) => {
+            const reminder = item.data();
             return {
               id: reminder['id'],
               description: reminder['description'],
               remindAt: DateTime.fromISO(reminder['remindAt']),
             };
           });
+
+          await this.persist();
+
+          resolve();
+        });
+      });
+    } else {
+      try {
+        const { value } = await Preferences.get({ key: this.storageKey });
+        if (value) {
+          const reminders = JSON.parse(value);
+          if (Array.isArray(reminders)) {
+            this.reminders = reminders.map((reminder) => {
+              return {
+                id: reminder['id'],
+                description: reminder['description'],
+                remindAt: DateTime.fromISO(reminder['remindAt']),
+              };
+            });
+          }
         }
+      } catch (error) {
+        console.error(error);
       }
-    } catch (error) {
-      console.error(error);
     }
 
     this.loaded = true;
